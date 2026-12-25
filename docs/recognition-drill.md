@@ -130,6 +130,65 @@ This one looks for the **last** yes instead of the first. Find the first length 
 Multi-source [BFS](../chapters/09_bfs): all fires enter the queue at minute 0. O(rows × columns).
 </details>
 
+## Round 4: chapters 13 to 20
+
+**16.** A function maps each number to one other number. Starting from 7 and applying it again and again, find the first value that repeats, with O(1) memory.
+
+<details><summary>Answer</summary>
+
+[Two speeds](../chapters/13_linked_list). There is no list in sight, but "each state has exactly one next state" *is* a linked list. The first value that repeats is the start of the loop. O(n).
+</details>
+
+**17.** Find the largest sum of values along any path in a binary tree. The path may start and end anywhere, and values can be negative.
+
+<details><summary>Answer</summary>
+
+[Binary tree](../chapters/14_binary_tree), report and record. Report upwards the best path that goes down one side. Record left + node + right. The new detail is to replace a negative side by 0. O(n).
+</details>
+
+**18.** Friend requests are accepted one at a time. After each one, report the size of the largest circle of friends.
+
+<details><summary>Answer</summary>
+
+[Union-find](../chapters/15_union_find) by size, which already stores the size of each group. Keep a running maximum. Almost O(n).
+</details>
+
+**19a.** The fewest train changes between two stations.
+**19b.** The fastest journey between two stations, when each section takes a different time.
+
+<details><summary>Answer</summary>
+
+**a:** [BFS](../chapters/09_bfs), with train lines as nodes, because every change costs the same. **b:** [Dijkstra](../chapters/16_dijkstra). Times are never negative.
+</details>
+
+**20.** Given a grid of letters and 10,000 words, find which words can be traced through neighbouring cells.
+
+<details><summary>Answer</summary>
+
+A [trie](../chapters/17_trie) of the words plus [backtracking](../chapters/11_backtracking) on the grid. The trie stops a path as soon as no word begins that way, and it searches for all words at once.
+</details>
+
+**21.** What is the smallest number of letters to insert to turn a word into a palindrome?
+
+<details><summary>Answer</summary>
+
+[Grid DP](../chapters/18_grid_dp). Compare the word with its reverse: letters in the longest common subsequence can stay, and every other letter needs a partner. The answer is `n - longest_common(word, reversed)`. O(n²).
+</details>
+
+**22.** List all customers who have never placed an order.
+
+<details><summary>Answer</summary>
+
+[SQL](../chapters/19_sql): `LEFT JOIN` from customers with `WHERE orders.id IS NULL`, or `NOT EXISTS`. Here a `WHERE` on the right-hand table is correct, because we *want* the rows without a match.
+</details>
+
+**23.** Design a structure with insert, delete and "return a random element", all in O(1).
+
+<details><summary>Answer</summary>
+
+[Combine two structures](../chapters/20_lru_cache): a list for random access and a dictionary from value to position. To delete, move the last item into the gap, so nothing has to shift.
+</details>
+
 ---
 
 [Contents](../README.md)
