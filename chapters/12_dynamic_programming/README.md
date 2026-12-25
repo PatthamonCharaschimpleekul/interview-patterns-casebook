@@ -196,4 +196,4 @@ def best_non_adjacent(revenue):
 
 ---
 
-[Contents](../../README.md)
+[Contents](../../README.md) · Next: [13_linked_list](../13_linked_list)
