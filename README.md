@@ -35,7 +35,7 @@ Then: [Recognition drill](docs/recognition-drill.md).
 ```bash
 git clone https://github.com/PatthamonCharaschimpleekul/interview-patterns-casebook
 cd interview-patterns-casebook
-pip install pytest
+pip install pytest                      # needs Python 3.10 or newer
 
 pytest                                  # checks the finished solutions
 pytest --mine chapters/01_hash_map      # checks YOUR code in starter.py
