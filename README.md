@@ -2,16 +2,18 @@
 
 [![tests](https://github.com/PatthamonCharaschimpleekul/interview-patterns-casebook/actions/workflows/tests.yml/badge.svg)](https://github.com/PatthamonCharaschimpleekul/interview-patterns-casebook/actions/workflows/tests.yml)
 
-Twelve coding-interview patterns, each taught as a case study. Every chapter starts from a small travel-industry problem, solves it the slow way, finds the insight that makes it fast, and proves that the fast way is right.
+Twenty coding-interview patterns, each taught as a case study. Every chapter starts from a small travel-industry problem, solves it the slow way, finds the insight that makes it fast, and proves that the fast way is right.
 
 The aim is not to recognise answers. It is to be able to write them on an empty screen.
 
-- **12 lessons** with a step-by-step trace, a correctness argument, measured timings and common traps
-- **37 exercises**, each with an empty starter and automatic checks
-- **15 unlabelled questions** for practising the choice of pattern
-- **Python only**, standard library only (`pytest` for the checks)
+- **20 lessons** with a step-by-step trace, a correctness argument, measured timings and common traps
+- **65 exercises**, each with an empty starter and automatic checks
+- **23 unlabelled questions** for practising the choice of pattern
+- **Python and SQL**, standard library only (`pytest` for the checks)
 
 ## Contents
+
+### Part 1: the core
 
 | # | Pattern | Case | Use it when you hear | Time |
 |---|---|---|---|---|
@@ -27,6 +29,19 @@ The aim is not to recognise answers. It is to be able to write them on an empty 
 | 10 | [Topological sort](chapters/10_topological_sort) | Trip preparation order | prerequisites, dependencies | O(V + E) |
 | 11 | [Backtracking](chapters/11_backtracking) | Every way to spend a balance | generate all, tiny limits | exponential |
 | 12 | [Dynamic programming](chapters/12_dynamic_programming) | Refund with the fewest vouchers | fewest, most, how many ways | O(amount · k) |
+
+### Part 2: structures, graphs and full-stack topics
+
+| # | Pattern | Case | Use it when you hear | Time |
+|---|---|---|---|---|
+| 13 | [Linked list](chapters/13_linked_list) | Redirects that go in circles | cycle, middle, reverse, merge | O(n) |
+| 14 | [Binary tree](chapters/14_binary_tree) | Longest trip on a branching railway | anything with a `root` | O(n) |
+| 15 | [Union-find](chapters/15_union_find) | When are all cities connected? | same group, merging over time | almost O(n) |
+| 16 | [Dijkstra](chapters/16_dijkstra) | Cheapest fare with connections | cheapest path, unequal costs | O((V + E) log V) |
+| 17 | [Trie](chapters/17_trie) | Search box suggestions | prefix, autocomplete | O(length) per lookup |
+| 18 | [Grid DP](chapters/18_grid_dp) | Misspelled city names | two strings, items and a capacity | O(m · n) |
+| 19 | [SQL](chapters/19_sql) | Revenue dashboard | every, per, top of each group | one query |
+| 20 | [LRU cache](chapters/20_lru_cache) | Keep recent pages in memory | design, all operations O(1) | O(1) |
 
 Then: [Recognition drill](docs/recognition-drill.md).
 
@@ -65,7 +80,7 @@ Reading a solution feels like learning. It mostly builds recognition, and an int
 
 To reset a chapter: `git checkout chapters/01_hash_map/starter.py`.
 
-### A two-week plan
+### A three-week plan
 
 | Days | Work |
 |---|---|
@@ -75,10 +90,15 @@ To reset a chapter: `git checkout chapters/01_hash_map/starter.py`.
 | 7 to 8 | Chapters 07 and 08 |
 | 9 to 10 | Chapters 09 and 10 |
 | 11 to 12 | Chapters 11 and 12 |
-| 13 | [Recognition drill](docs/recognition-drill.md), then rewrite your three weakest |
+| 13 | [Recognition drill](docs/recognition-drill.md), rounds 1 to 3 |
 | 14 | Two unseen problems on any practice site, 45 minutes each, talking out loud |
+| 15 to 16 | Chapters 13 and 14 |
+| 17 to 18 | Chapters 15 and 16 |
+| 19 | Chapters 17 and 18 |
+| 20 | Chapters 19 and 20 |
+| 21 | Recognition drill, round 4, then rewrite your three weakest |
 
-Only three days left? Do 01, 03, 09 and 12, then the recognition drill.
+Two weeks are enough for Part 1. Only three days left? Do 01, 03, 09 and 12, then the recognition drill. For a full-stack role, add 19.
 
 ## Choosing a pattern
 
@@ -101,7 +121,12 @@ The input size tells you which complexity is expected. Plain Python manages roug
 flowchart TD
     A{What is asked?} -->|Every solution| B[Backtracking]
     A -->|An order with prerequisites| C[Topological sort]
-    A -->|Fewest equal-cost steps| D[BFS]
+    A -->|A shortest path| D0{Do all steps cost the same?}
+    D0 -->|Yes| D[BFS]
+    D0 -->|No, but never negative| D1[Dijkstra]
+    A -->|Who is connected, as links arrive| Q[Union-find]
+    A -->|Words sharing a prefix| R[Trie]
+    A -->|Two strings compared| S[Grid DP]
     A -->|About a contiguous run| E{Can values be negative?}
     E -->|No, or it is not about sums| F[Sliding window]
     E -->|Yes, or exactly k| G[Prefix sums]
@@ -184,7 +209,7 @@ main()
 
 ## About the timings
 
-The tables come from `tools/bench.py`, run once on Python 3.13 on a shared cloud machine. Your numbers will differ. Look at how the time **grows** as `n` grows, not at the absolute values. Inputs are chosen to show the slow method at its worst.
+The tables come from `tools/bench.py`, run on Python 3.13 on a shared cloud machine. Your numbers will differ. Look at how the time **grows** as `n` grows, not at the absolute values. Inputs are chosen to show the slow method at its worst.
 
 ## About this repo
 
